@@ -177,22 +177,11 @@ struct Changelog {
 struct LogView: View {
     @ObservedObject var logManager = LogManager.shared
 
-    private static let repoOwner = "StephenLovino"
-    private static let repoName = "BetterCast"
-
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Action buttons
             HStack {
                 Spacer()
-
-                Button {
-                    openReportIssue()
-                } label: {
-                    Label("Report Issue", systemImage: "exclamationmark.bubble")
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
 
                 Button {
                     let text = logManager.logs.joined(separator: "\n")
@@ -233,44 +222,5 @@ struct LogView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle("Logs")
-    }
-
-    private func openReportIssue() {
-        let systemInfo = [
-            "macOS \(ProcessInfo.processInfo.operatingSystemVersionString)",
-            "BetterCast \(UpdateChecker.currentVersion)",
-            "Chip: \(ProcessInfo.processInfo.processorCount) cores"
-        ].joined(separator: ", ")
-
-        let recentLogs = logManager.logs.suffix(30).joined(separator: "\n")
-
-        let body = """
-        **Describe the issue:**
-
-
-        **Steps to reproduce:**
-        1.
-
-        **Expected behavior:**
-
-
-        **System info:** \(systemInfo)
-
-        <details><summary>Recent Logs</summary>
-
-        ```
-        \(recentLogs)
-        ```
-
-        </details>
-        """
-
-        let encodedTitle = "Bug: ".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let encodedBody = body.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let urlString = "https://github.com/\(Self.repoOwner)/\(Self.repoName)/issues/new?title=\(encodedTitle)&body=\(encodedBody)"
-
-        if let url = URL(string: urlString) {
-            NSWorkspace.shared.open(url)
-        }
     }
 }

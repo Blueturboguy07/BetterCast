@@ -16,6 +16,9 @@ import SwiftUI
     @Published var screen: Publik.Screen?
     private var pick: CheckedContinuation<String?, Never>?
     func show(_ s: Publik.Screen) async -> String? {
+        // For a bug report: the page, and the sentence that says what went wrong.
+        PublikReport.page("Sign in")
+        if let text = s.note ?? (s.id == "unreachable" ? s.body : nil) { PublikReport.message(text) }
         await withTaskCancellationHandler { await withCheckedContinuation { c in pick?.resume(returning: nil); screen = s; pick = c } }
         onCancel: { Task { @MainActor in self.press(nil) } }
     }

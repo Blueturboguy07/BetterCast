@@ -25,6 +25,11 @@ final class BetterCastAppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
+    /// Right click on the Dock icon: "Report a Bug".
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        PublikReport.dockMenu()
+    }
+
     /// Closing the window is not quitting. The stream, the virtual display and the
     /// receiver listener all carry on, which is the point of a display tool.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

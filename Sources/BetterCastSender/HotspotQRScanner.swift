@@ -16,7 +16,9 @@ final class HotspotQRScanner: NSObject, ObservableObject, AVCaptureVideoDataOutp
 
     /// Parsed credentials, published once a valid Wi-Fi QR is seen.
     @Published var result: (ssid: String, password: String)?
-    @Published var errorMessage: String?
+    @Published var errorMessage: String? { // fixed sentences only, so they can go with a bug report
+        didSet { if let errorMessage { PublikReport.message(errorMessage) } }
+    }
     @Published var isRunning = false
 
     let session = AVCaptureSession()

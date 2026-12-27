@@ -293,3 +293,25 @@
 
 "Drag to arrange" = "Drag to arrange";
 "The main display stays in place; drag the others around it" = "The main display stays in place; drag the others around it";
+
+/* Report a Bug (publik build) */
+"publik is not reachable. Check your connection." = "publik is not reachable. Check your connection.";
+"This picture does not open." = "This picture does not open.";
+"Report a Bug" = "Report a Bug";
+"Help" = "Help";
+"Report sent" = "Report sent";
+"Close" = "Close";
+"What went wrong?" = "What went wrong?";
+"What did you do? What happened? What did you expect?" = "What did you do? What happened? What did you expect?";
+"Screenshots (optional)" = "Screenshots (optional)";
+"Remove Screenshot %lld" = "Remove Screenshot %lld";
+"Add Screenshot" = "Add Screenshot";
+"Or drag a picture here." = "Or drag a picture here.";
+"Email (optional)" = "Email (optional)";
+"We write to you when it is fixed" = "We write to you when it is fixed";
+"Also sent:" = "Also sent:";
+"Your publik key. With it we can answer to your publik account." = "Your publik key. With it we can answer to your publik account.";
+"Thank you. It is now with the people who build %@." = "Thank you. It is now with the people who build %@.";
+"Your text stays here." = "Your text stays here.";
+"Send Report" = "Send Report";
+"Sending..." = "Sending...";

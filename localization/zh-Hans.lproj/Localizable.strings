@@ -292,3 +292,25 @@
 
 "Drag to arrange" = "拖动以排列";
 "The main display stays in place; drag the others around it" = "主显示器保持不动；请将其他显示器拖到它周围";
+
+/* Report a Bug (publik build) */
+"publik is not reachable. Check your connection." = "无法连接 publik。请检查网络连接。";
+"This picture does not open." = "无法打开此图片。";
+"Report a Bug" = "报告问题";
+"Help" = "帮助";
+"Report sent" = "报告已发送";
+"Close" = "关闭";
+"What went wrong?" = "出了什么问题？";
+"What did you do? What happened? What did you expect?" = "你做了什么？发生了什么？你原本期望什么？";
+"Screenshots (optional)" = "截图（可选）";
+"Remove Screenshot %lld" = "删除截图 %lld";
+"Add Screenshot" = "添加截图";
+"Or drag a picture here." = "或将图片拖到这里。";
+"Email (optional)" = "电子邮件（可选）";
+"We write to you when it is fixed" = "问题修复后我们会写信告诉你";
+"Also sent:" = "同时发送：";
+"Your publik key. With it we can answer to your publik account." = "你的 publik 密钥。凭它我们可以回复你的 publik 账户。";
+"Thank you. It is now with the people who build %@." = "谢谢。报告已送达 %@ 的开发者。";
+"Your text stays here." = "你的文字会保留在这里。";
+"Send Report" = "发送报告";
+"Sending..." = "正在发送...";
