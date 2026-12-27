@@ -292,3 +292,25 @@
 
 "Drag to arrange" = "Faites glisser pour disposer";
 "The main display stays in place; drag the others around it" = "L’écran principal reste en place ; faites glisser les autres autour de lui";
+
+/* Report a Bug (publik build) */
+"publik is not reachable. Check your connection." = "publik est injoignable. Vérifiez votre connexion.";
+"This picture does not open." = "Cette image ne s’ouvre pas.";
+"Report a Bug" = "Signaler un bug";
+"Help" = "Aide";
+"Report sent" = "Rapport envoyé";
+"Close" = "Fermer";
+"What went wrong?" = "Qu’est-ce qui n’a pas marché ?";
+"What did you do? What happened? What did you expect?" = "Qu’avez-vous fait ? Que s’est-il passé ? Qu’attendiez-vous ?";
+"Screenshots (optional)" = "Captures d’écran (facultatif)";
+"Remove Screenshot %lld" = "Supprimer la capture %lld";
+"Add Screenshot" = "Ajouter une capture";
+"Or drag a picture here." = "Ou déposez une image ici.";
+"Email (optional)" = "E-mail (facultatif)";
+"We write to you when it is fixed" = "Nous vous écrivons quand c’est corrigé";
+"Also sent:" = "Aussi envoyé :";
+"Your publik key. With it we can answer to your publik account." = "Votre clé publik. Elle nous permet de répondre à votre compte publik.";
+"Thank you. It is now with the people who build %@." = "Merci. Votre rapport est maintenant chez les personnes qui créent %@.";
+"Your text stays here." = "Votre texte reste ici.";
+"Send Report" = "Envoyer le rapport";
+"Sending..." = "Envoi...";

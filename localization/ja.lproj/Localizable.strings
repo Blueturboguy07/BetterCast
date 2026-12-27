@@ -291,3 +291,25 @@
 
 "Drag to arrange" = "ドラッグして配置";
 "The main display stays in place; drag the others around it" = "メインディスプレイは固定です。ほかのディスプレイをその周りにドラッグしてください";
+
+/* Report a Bug (publik build) */
+"publik is not reachable. Check your connection." = "publikに接続できません。接続を確認してください。";
+"This picture does not open." = "この画像は開けません。";
+"Report a Bug" = "バグを報告";
+"Help" = "ヘルプ";
+"Report sent" = "報告を送信しました";
+"Close" = "閉じる";
+"What went wrong?" = "何が問題でしたか？";
+"What did you do? What happened? What did you expect?" = "何をしましたか？何が起きましたか？何を期待していましたか？";
+"Screenshots (optional)" = "スクリーンショット（任意）";
+"Remove Screenshot %lld" = "スクリーンショット%lldを削除";
+"Add Screenshot" = "スクリーンショットを追加";
+"Or drag a picture here." = "またはここに画像をドラッグします。";
+"Email (optional)" = "メール（任意）";
+"We write to you when it is fixed" = "修正したらお知らせします";
+"Also sent:" = "一緒に送信される情報：";
+"Your publik key. With it we can answer to your publik account." = "あなたのpublikキー。これでpublikアカウントに返信できます。";
+"Thank you. It is now with the people who build %@." = "ありがとうございます。%@の開発者に届きました。";
+"Your text stays here." = "入力した文章はここに残ります。";
+"Send Report" = "報告を送信";
+"Sending..." = "送信中...";

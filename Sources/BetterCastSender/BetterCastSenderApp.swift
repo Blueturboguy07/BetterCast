@@ -33,6 +33,9 @@ struct BetterCastSenderApp: App {
         // module then sends the usage counts (app opened, active session). No content is sent.
         // DO_NOT_TRACK=1 turns the usage counts off. See PUBLIK-BUILD.md.
         PublikGate.shared.start()
+        // publik build: "Report a Bug" (PublikReport.swift). It follows PUBLIK_ORIGIN like the module (tests only).
+        PublikReport.address = URL(string: "\(Publik.origin)/api/report") ?? PublikReport.address
+        PublikReport.installKey = { Publik.readCredential()?.key }
     }
 
     var body: some Scene {
@@ -42,6 +45,7 @@ struct BetterCastSenderApp: App {
                     // publik build: the gate comes before the permissions wizard and the main window.
                     PublikGateView(model: publikGate.model)
                         .frame(minWidth: 520, minHeight: 440)
+                        .publikBugButton()
                         .background(Color(nsColor: .windowBackgroundColor))
                 } else if hasCompletedOnboarding {
                     mainView
@@ -59,6 +63,8 @@ struct BetterCastSenderApp: App {
                         hasCompletedOnboarding = true
                     })
                     .frame(minWidth: 520, minHeight: 600)
+                    .publikBugButton()
+                    .onAppear { PublikReport.page("Welcome") }
                     .background(Color(nsColor: .windowBackgroundColor))
                 }
             }
@@ -84,6 +90,7 @@ struct BetterCastSenderApp: App {
         .commands {
             CommandGroup(after: .appInfo) { CheckForUpdatesCommand() }
         }
+        .commands { PublikReportCommands() }
     }
 
     enum SidebarSelection: Hashable {
@@ -99,12 +106,30 @@ struct BetterCastSenderApp: App {
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var showTour = false
 
+    /// The page name in a bug report. Fixed words only: never the name of a device.
+    private static func pageName(_ selection: SidebarSelection?) -> String {
+        switch selection {
+        case .receive: return "Receive"
+        case .settings: return "Settings"
+        case .device, .discovered: return "Device"
+        case .logs: return "Logs"
+        case .devices, nil: return "Overview"
+        }
+    }
+
     private var mainView: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView(client: networkClient, selection: $sidebarSelection)
                 .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 350)
         } detail: {
             DetailPanelView(client: networkClient, selection: $sidebarSelection, hasCompletedOnboarding: $hasCompletedOnboarding)
+                .toolbar {
+                    // The space pushes the button to the right edge of the window.
+                    ToolbarItem { Spacer() }
+                    ToolbarItem(placement: .primaryAction) { BugButton(bar: true) }
+                }
+                .onAppear { PublikReport.page(Self.pageName(sidebarSelection)) }
+                .onChange(of: sidebarSelection) { PublikReport.page(Self.pageName($0)) }
         }
         .frame(minWidth: 750, minHeight: 540)
         .overlay {
@@ -3273,6 +3298,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
                     self?.status = "Browsing (\(self?.connectionType ?? "?"))..."
                 case .failed(let error):
                     self?.status = "Browsing failed: \(error.localizedDescription)"
+                    PublikReport.message("Browsing failed: \(error)")
                 default:
                     break
                 }
@@ -3386,6 +3412,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
                     LogManager.shared.log("Sender: Invite listener ready on port \(BCConstants.senderInvitePort), advertising \(BCConstants.senderInviteServiceType)")
                 case .failed(let error):
                     LogManager.shared.log("Sender: Invite listener failed: \(error)")
+                    PublikReport.message("Invite listener failed: \(error)")
                 default: break
                 }
             }
@@ -4111,6 +4138,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
                     timeoutWork.cancel()
                     self?.unmarkConnecting(service.name)
                     LogManager.shared.log("Sender: Connection to \(service.name) failed: \(error)")
+                    PublikReport.message("Connection failed: \(error)")
                     // Release the connection even if it failed before .ready (no pipeline),
                     // breaking the NWConnection self-retain cycle.
                     connection.cancel()
@@ -4208,6 +4236,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
             close(probe)
         } catch {
             status = "USB: \(error.localizedDescription)"
+            PublikReport.message("USB connection failed")
             LogManager.shared.log("USB: \(error.localizedDescription)")
             return
         }
@@ -4217,6 +4246,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
             try tunnel.start()
         } catch {
             status = "USB: \(error.localizedDescription)"
+            PublikReport.message("USB connection failed")
             LogManager.shared.log("USB: Could not start tunnel — \(error.localizedDescription)")
             return
         }
@@ -5146,6 +5176,7 @@ class NetworkClient: ObservableObject, VideoEncoderDelegate, AudioEncoderDelegat
                     self?.receive(on: connection, connectionId: connectionId)
                 case .failed(let error):
                     LogManager.shared.log("Sender: Connection to \(service.name) failed: \(error)")
+                    PublikReport.message("Connection failed: \(error)")
                     self?.unmarkConnecting(service.name)
                     // If the connection failed before .ready, no pipeline exists, so
                     // removeConnection() can't cancel it — do it here so the NWConnection

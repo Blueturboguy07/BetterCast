@@ -16,7 +16,10 @@ import SwiftUI
     @Published var screen: Publik.Screen?
     private var pick: CheckedContinuation<String?, Never>?
     func show(_ s: Publik.Screen) async -> String? {
-        await withTaskCancellationHandler { await withCheckedContinuation { c in pick?.resume(returning: nil); screen = s; pick = c } }
+        // For a bug report: the page, and the sentence that says what went wrong.
+        PublikReport.page("Sign in")
+        if let text = s.note ?? (s.id == "unreachable" ? s.body : nil) { PublikReport.message(text) }
+        return await withTaskCancellationHandler { await withCheckedContinuation { c in pick?.resume(returning: nil); screen = s; pick = c } }
         onCancel: { Task { @MainActor in self.press(nil) } }
     }
     func press(_ action: String?) { pick?.resume(returning: action); pick = nil; if action == nil { screen = nil } }

@@ -4,12 +4,12 @@ This repository is a fork of [StephenLovino/BetterCast](https://github.com/Steph
 publik (https://publikhq.com) makes the build that this fork releases.
 **publik signs this build. The author of BetterCast does not make it and does not sign it.**
 
-Date of the changes: 2026-11-06 (`v24-publik.1`) and 2026-11-11 (`v24-publik.2`).
+Date of the changes: 2026-11-06 (`v24-publik.1`), 2026-11-11 (`v24-publik.2`) and 2026-12-27 (`v24-publik.3`).
 
 ## What this fork changes
 
 The base is the upstream tag `v24` (commit `768de0c01575ad56435ddec911f597a955fe6bbc`).
-The app version (24.0, build 24) and the bundle identifier (`com.bettercast.sender`) are the same as upstream.
+The app version is 24.0.3 (build 24, the same build number as upstream, so the updater works as before), and the bundle identifier (`com.bettercast.sender`) is the same as upstream.
 
 1. **Sign in with publik.** The Mac app opens with "Sign in with publik". The BetterCast window shows
    this screen first. "Welcome to BetterCast" (the Screen Recording and Accessibility steps) and the
@@ -19,7 +19,7 @@ The app version (24.0, build 24) and the bundle identifier (`com.bettercast.send
    is no plan screen and no key step.
    - Code: `Sources/BetterCastSender/Publik.swift` is the publik module
      (https://publikhq.com/sdk/publik.swift.md) with three values set (`appSlug = "bettercast"`,
-     `appVersion = "24.0"`, `usesAI = false`) and one addition: it also reads the app token from the
+     `appVersion = "24.0.3"`, `usesAI = false`) and one addition: it also reads the app token from the
      Info.plist key `PublikAppToken`. `Sources/BetterCastSender/PublikGate.swift` draws the screens in
      the BetterCast window. `BetterCastSenderApp.init` starts the gate before any window opens.
    - To sign in, the app registers this Mac with publik one time (`POST /api/v1/installs`). That
@@ -48,6 +48,14 @@ The app version (24.0, build 24) and the bundle identifier (`com.bettercast.send
 5. **Documents.** `README.md` has a section "Sign in with publik and usage counts (publik build)".
    `.github/SECURITY.md` has one sentence about this build. This file is new.
 
+6. **Report a Bug** (`v24-publik.3`). A button at the top right of the window, also on the sign-in and
+   welcome screens, and the same command in the Help menu and the Dock menu, open one page. It sends
+   the text that you write, at most 3 pictures that you add, your e-mail address if you give it, and
+   the lines that the page shows under "Also sent" (app version, macOS version, Mac model, window size,
+   page names, error sentences) to `https://publikhq.com/api/report`, with the publik install key. It
+   sends no log lines and no names of computers, devices or networks. The old "Report Issue" button
+   (a GitHub issue with log lines) is removed. Code: `Sources/BetterCastSender/PublikReport.swift`.
+
 Nothing else is changed. The receivers for iOS, Android, Windows and Linux are not built from this fork.
 They have no sign-in and no usage counts.
 
@@ -67,7 +75,7 @@ Details: https://publikhq.com/skills/telemetry.md
 ## Self-test
 
 `PUBLIK_SELF_TEST=1 /Applications/BetterCast.app/Contents/MacOS/BetterCastSender` registers the
-install, asks `GET /api/v1/wallet`, prints `publik self-test: ok bettercast 24.0` and exits. No window
+install, asks `GET /api/v1/wallet`, prints `publik self-test: ok bettercast 24.0.3` and exits. No window
 opens. It sends no usage count.
 
 ## Signature
@@ -87,7 +95,8 @@ the author. That build has no Sign in with publik and no usage counts, and the a
 
 BetterCast is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)). This fork has
 the same license. The complete source of this build is in this fork:
-https://github.com/Blueturboguy07/BetterCast (branch `main`, release tag `v24-publik.2`).
+https://github.com/Blueturboguy07/BetterCast (branch `main`, release tag `v24-publik.3`).
+The source of `v24-publik.2` is the tag `v24-publik.2`.
 The source of `v24-publik.1` is the tag `v24-publik.1` (branch `telemetry/v1`).
 
 Upstream: https://github.com/StephenLovino/BetterCast
