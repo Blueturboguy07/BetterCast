@@ -18,7 +18,7 @@ protocol PublikGateUI: Sendable {
 
 enum Publik {
     static let appSlug = "bettercast"
-    static let appVersion = "24.0.3" // = CFBundleShortVersionString of BetterCastSender-Info.plist (CI checks it)
+    static let appVersion = "24.0.4" // = CFBundleShortVersionString of BetterCastSender-Info.plist (CI checks it)
     /// false: the app calls no model. It still signs in and counts users; it skips the plan screen.
     static let usesAI = false
     static let origin = ProcessInfo.processInfo.environment["PUBLIK_ORIGIN"] ?? "https://publikhq.com" // PUBLIK_ORIGIN: tests only
