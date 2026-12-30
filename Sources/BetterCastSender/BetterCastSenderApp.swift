@@ -117,6 +117,12 @@ struct BetterCastSenderApp: App {
         }
     }
 
+    /// No device is connected or connecting, and this Mac receives no screen.
+    private var isQuiet: Bool {
+        networkClient.connectedServices.isEmpty && networkClient.connectingUINames.isEmpty && !networkClient.adbInProgress
+            && !ReceiverManager.shared.windowController.isOpen
+    }
+
     private var mainView: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView(client: networkClient, selection: $sidebarSelection)
@@ -132,6 +138,8 @@ struct BetterCastSenderApp: App {
                 .onChange(of: sidebarSelection) { PublikReport.page(Self.pageName($0)) }
         }
         .frame(minWidth: 750, minHeight: 540)
+        // publik build: "Found a bug? Have an idea?", one time, after the tour and only while no screen is shared.
+        .publikFeedbackStep(ready: hasCompletedTour && !showTour && isQuiet)
         .overlay {
             if showTour {
                 GuidedTourOverlay(
